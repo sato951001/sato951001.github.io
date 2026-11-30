@@ -1,0 +1,198 @@
+:root {
+  color-scheme: light;
+  --page: #f7f6ee;
+  --paper: #fffefa;
+  --ink: #192b24;
+  --muted: #4c5c53;
+  --line: #d9ded2;
+  --action: #214d3c;
+  --action-hover: #163a2c;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.wordmark::before {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.25rem;
+  background: conic-gradient(var(--action) 0 25%, #f1c982 0 50%, var(--action) 0 75%, #a1bf8a 0);
+  content: "";
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--action);
+  font-size: 0.9rem;
+  text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 4px;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: 2.5rem;
+  row-gap: 1rem;
+  padding-block: clamp(2.75rem, 6.2vw, 5.5rem) clamp(2rem, 4.5vw, 4rem);
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6.4vw, 5.5rem);
+  font-weight: 850;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 23rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+  padding-bottom: 3rem;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--paper);
+}
+
+.game--calcudoku {
+  --shot-backdrop: #dbe6d7;
+}
+
+.game--pawpair {
+  --shot-backdrop: #f4e3d5;
+}
+
+.game--arrowballoon {
+  --shot-backdrop: #e3e4f7;
+}
+
+.game-shots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.45rem 1rem;
+  border-radius: calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0;
+  background: var(--shot-backdrop);
+}
+
+.game-shots a {
+  min-width: 0;
+  max-width: calc((100% - 0.85rem) / 2);
+  border-radius: 0.6rem;
+}
+
+.game-shots img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 14rem;
+  object-fit: contain;
+  border-radius: inherit;
+  box-shadow: 0 0.35rem 0.95rem rgb(25 43 36 / 16%);
+}
+
+.game-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.3rem clamp(1rem, 2.1vw, 1.65rem) 1.55rem;
+}
+
+.game-meta {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.game-info h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+.game-description {
+  margin: 0.65rem 0 1.2rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.store-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--action);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.store-link:hover {
+  background: var(--action-hover);
+}
+
+@media (max-width: 345px) {
+  .game-shots img {
+    height: 11.5rem;
+  }
+}
