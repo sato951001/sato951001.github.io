@@ -66,7 +66,8 @@ body {
   gap: 0.25rem clamp(0.5rem, 2vw, 1.5rem);
 }
 
-.contact {
+.contact,
+.privacy-link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -118,17 +119,18 @@ a:focus-visible {
 
 .intro h1 {
   margin: 0;
-  font-size: clamp(2.5rem, 6.4vw, 5.5rem);
+  font-size: clamp(2.5rem, 5.8vw, 5rem);
   font-weight: 850;
   line-height: 1.1;
   text-wrap: balance;
 }
 
 :root[lang="en"] .intro h1 {
-  font-size: clamp(2.5rem, 5.25vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.7vw, 4rem);
 }
 
 .intro p {
+  flex: 1 1 18rem;
   max-width: 23rem;
   margin: 0;
   color: var(--muted);
@@ -148,6 +150,43 @@ a:focus-visible {
   border: 1px solid var(--line);
   border-radius: 1.25rem;
   background: var(--paper);
+}
+
+.game--squishdip {
+  --shot-backdrop: #f9e0db;
+}
+
+.game--squishdip .game-shots img {
+  height: auto;
+  width: 9.5rem;
+}
+
+.game-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: auto;
+}
+
+@media (min-width: 62rem) {
+  .game--squishdip {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .game--squishdip .game-shots {
+    width: 48%;
+    border-radius: calc(1.25rem - 1px) 0 0 calc(1.25rem - 1px);
+  }
+
+  .game--squishdip .game-info {
+    justify-content: center;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .game-links {
+    margin-top: 0;
+  }
 }
 
 .game--calcudoku {
